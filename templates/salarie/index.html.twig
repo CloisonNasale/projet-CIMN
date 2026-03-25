@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Salariés{% endblock %}
+
+{% block body %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <h2 style="color: #2d6a4f; font-size: 2em;"> Liste des Salariés</h2>
+    <a href="{{ path('salarie_nouveau') }}" class="btn"> Nouveau Salarié</a>
+</div>
+
+{% if salaries is empty %}
+    <div style="text-align: center; padding: 60px; background: #f8f9fa; border-radius: 15px;">
+        <p style="font-size: 1.2em; color: #6c757d;">Aucun salarié trouvé</p>
+        <a href="{{ path('salarie_nouveau') }}" class="btn" style="margin-top: 20px;">Créer le premier salarié</a>
+    </div>
+{% else %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Missions Responsable</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for salarie in salaries %}
+            <tr>
+                <td><strong>#{{ salarie.idSalarie }}</strong></td>
+                <td style="font-weight: 600;">{{ salarie.nom }}</td>
+                <td>{{ salarie.prenom }}</td>
+                <td>
+                    <span class="badge badge-success">{{ salarie.missions|length }} mission(s)</span>
+                </td>
+                <td>
+                    <div class="actions">
+                        <a href="{{ path('salarie_modifier', {id: salarie.idSalarie}) }}" class="btn" style="padding: 8px 16px; font-size: 14px;"> Modifier</a>
+                        <form method="post" action="{{ path('salarie_supprimer', {id: salarie.idSalarie}) }}" style="display: inline; margin: 0; padding: 0; background: none;">
+                            <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ salarie.idSalarie) }}">
+                            <button type="submit" class="btn btn-danger" style="padding: 8px 16px; font-size: 14px;" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce salarié ?')"> Supprimer</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% endblock %}

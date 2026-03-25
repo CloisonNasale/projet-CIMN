@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+<h2 style="color: #2d6a4f; font-size: 2em; margin-bottom: 30px;">{{ titre }}</h2>
+
+{{ form_start(formulaire) }}
+    <div class="form-group">
+        {{ form_label(formulaire.client) }}
+        {{ form_widget(formulaire.client) }}
+        {{ form_errors(formulaire.client) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_label(formulaire.typeMission) }}
+        {{ form_widget(formulaire.typeMission) }}
+        {{ form_errors(formulaire.typeMission) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_label(formulaire.etatMission) }}
+        {{ form_widget(formulaire.etatMission) }}
+        {{ form_errors(formulaire.etatMission) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_label(formulaire.responsable) }}
+        {{ form_widget(formulaire.responsable) }}
+        {{ form_errors(formulaire.responsable) }}
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div class="form-group">
+            {{ form_label(formulaire.dateDebut) }}
+            {{ form_widget(formulaire.dateDebut) }}
+            {{ form_errors(formulaire.dateDebut) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(formulaire.dateFin) }}
+            {{ form_widget(formulaire.dateFin) }}
+            {{ form_errors(formulaire.dateFin) }}
+        </div>
+    </div>
+
+    <div class="form-group">
+        {{ form_label(formulaire.budget) }}
+        {{ form_widget(formulaire.budget) }}
+        {{ form_errors(formulaire.budget) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_label(formulaire.description) }}
+        {{ form_widget(formulaire.description) }}
+        {{ form_errors(formulaire.description) }}
+    </div>
+
+    <div style="display: flex; gap: 15px; margin-top: 30px;">
+        <button type="submit" class="btn"> Enregistrer</button>
+        <a href="{{ path('mission_index') }}" class="btn" style="background: #6c757d;"> Retour</a>
+    </div>
+{{ form_end(formulaire) }}
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reporting des Missions{% endblock %}
+
+{% block body %}
+<div style="margin-bottom: 30px;">
+    <h2 style="color: #2d6a4f; font-size: 2em;"> Reporting des Missions</h2>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px;">
+    <div style="background: linear-gradient(135deg, #2d6a4f 0%, #52b788 100%); color: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3);">
+        <div style="font-size: 0.9em; opacity: 0.9; margin-bottom: 10px;">Total Missions</div>
+        <div style="font-size: 3em; font-weight: bold;">{{ totalMissions }}</div>
+    </div>
+    
+    <div style="background: linear-gradient(135deg, #40916c 0%, #74c69d 100%); color: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(64, 145, 108, 0.3);">
+        <div style="font-size: 0.9em; opacity: 0.9; margin-bottom: 10px;">Budget Total</div>
+        <div style="font-size: 2.5em; font-weight: bold;">{{ budgetTotal|number_format(0, ',', ' ') }} €</div>
+    </div>
+    
+    <div style="background: linear-gradient(135deg, #52b788 0%, #95d5b2 100%); color: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(82, 183, 136, 0.3);">
+        <div style="font-size: 0.9em; opacity: 0.9; margin-bottom: 10px;">Budget Moyen</div>
+        <div style="font-size: 2.5em; font-weight: bold;">{{ budgetMoyen|number_format(0, ',', ' ') }} €</div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; margin-bottom: 40px;">
+    <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <h3 style="color: #2d6a4f; margin-bottom: 20px; font-size: 1.5em;">📈 Missions par État</h3>
+        <table style="width: 100%;">
+            {% for etat, nombre in missionsParEtat %}
+            <tr style="border-bottom: 1px solid #e0e0e0;">
+                <td style="padding: 15px 0;">
+                    {% if etat == 'En cours' %}
+                        <span class="badge badge-info">{{ etat }}</span>
+                    {% elseif etat == 'Terminée' %}
+                        <span class="badge badge-success">{{ etat }}</span>
+                    {% else %}
+                        <span class="badge badge-warning">{{ etat }}</span>
+                    {% endif %}
+                </td>
+                <td style="text-align: right; font-weight: bold; font-size: 1.2em; color: #2d6a4f;">{{ nombre }}</td>
+                <td style="text-align: right; color: #999;">{{ (nombre / totalMissions * 100)|number_format(1) }}%</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <h3 style="color: #2d6a4f; margin-bottom: 20px; font-size: 1.5em;"> Missions par Type</h3>
+        <table style="width: 100%;">
+            {% for type, data in missionsParType %}
+            <tr style="border-bottom: 1px solid #e0e0e0;">
+                <td style="padding: 15px 0; font-weight: 500;">{{ type }}</td>
+                <td style="text-align: right;">
+                    <div style="font-weight: bold; font-size: 1.1em; color: #2d6a4f;">{{ data.nombre }} missions</div>
+                    <div style="color: #52b788; font-size: 0.9em;">{{ data.budget|number_format(0, ',', ' ') }} €</div>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 30px;">
+    <h3 style="color: #2d6a4f; margin-bottom: 20px; font-size: 1.5em;"> Missions par Client</h3>
+    <table style="width: 100%;">
+        <thead style="background: #f8f9fa;">
+            <tr>
+                <th style="padding: 15px; text-align: left; color: #2d6a4f; font-weight: 600;">Client</th>
+                <th style="padding: 15px; text-align: center; color: #2d6a4f; font-weight: 600;">Nombre de Missions</th>
+                <th style="padding: 15px; text-align: right; color: #2d6a4f; font-weight: 600;">Budget Total</th>
+                <th style="padding: 15px; text-align: right; color: #2d6a4f; font-weight: 600;">Budget Moyen</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for client, data in missionsParClient %}
+            <tr style="border-bottom: 1px solid #e0e0e0; transition: all 0.3s;">
+                <td style="padding: 15px; font-weight: 500;">{{ client }}</td>
+                <td style="padding: 15px; text-align: center; font-size: 1.1em; color: #2d6a4f; font-weight: bold;">{{ data.nombre }}</td>
+                <td style="padding: 15px; text-align: right; color: #52b788; font-weight: 600;">{{ data.budget|number_format(0, ',', ' ') }} €</td>
+                <td style="padding: 15px; text-align: right; color: #40916c;">{{ (data.budget / data.nombre)|number_format(0, ',', ' ') }} €</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <h3 style="color: #2d6a4f; margin-bottom: 20px; font-size: 1.5em;">📅 Détail des Missions</h3>
+    <table style="width: 100%;">
+        <thead style="background: linear-gradient(135deg, #2d6a4f 0%, #40916c 100%); color: white;">
+            <tr>
+                <th style="padding: 15px; text-align: left;">Client</th>
+                <th style="padding: 15px; text-align: left;">Type</th>
+                <th style="padding: 15px; text-align: center;">Début</th>
+                <th style="padding: 15px; text-align: center;">Fin</th>
+                <th style="padding: 15px; text-align: right;">Budget</th>
+                <th style="padding: 15px; text-align: center;">État</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mission in missions %}
+            <tr style="border-bottom: 1px solid #e0e0e0;">
+                <td style="padding: 15px;">{{ mission.client.nomClient }}</td>
+                <td style="padding: 15px;">{{ mission.typeMission.libelleTypeMission }}</td>
+                <td style="padding: 15px; text-align: center;">{{ mission.dateDebut|date('d/m/Y') }}</td>
+                <td style="padding: 15px; text-align: center;">{{ mission.dateFin ? mission.dateFin|date('d/m/Y') : '-' }}</td>
+                <td style="padding: 15px; text-align: right; font-weight: 600; color: #52b788;">{{ mission.budget|number_format(0, ',', ' ') }} €</td>
+                <td style="padding: 15px; text-align: center;">
+                    {% if mission.etatMission.libelleEtatMission == 'En cours' %}
+                        <span class="badge badge-info">{{ mission.etatMission.libelleEtatMission }}</span>
+                    {% elseif mission.etatMission.libelleEtatMission == 'Terminée' %}
+                        <span class="badge badge-success">{{ mission.etatMission.libelleEtatMission }}</span>
+                    {% else %}
+                        <span class="badge badge-warning">{{ mission.etatMission.libelleEtatMission }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="{{ path('mission_index') }}" class="btn"> Retour aux Missions</a>
+</div>
+{% endblock %}

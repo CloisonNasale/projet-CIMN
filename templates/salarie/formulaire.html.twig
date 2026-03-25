@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+<h2 style="color: #2d6a4f; font-size: 2em; margin-bottom: 30px;">{{ titre }}</h2>
+
+{{ form_start(formulaire) }}
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div class="form-group">
+            {{ form_label(formulaire.nom) }}
+            {{ form_widget(formulaire.nom) }}
+            {{ form_errors(formulaire.nom) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(formulaire.prenom) }}
+            {{ form_widget(formulaire.prenom) }}
+            {{ form_errors(formulaire.prenom) }}
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 15px; margin-top: 30px;">
+        <button type="submit" class="btn"> Enregistrer</button>
+        <a href="{{ path('salarie_index') }}" class="btn btn-secondary"> Retour</a>
+    </div>
+{{ form_end(formulaire) }}
+{% endblock %}
